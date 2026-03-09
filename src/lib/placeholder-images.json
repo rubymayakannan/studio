@@ -38,9 +38,9 @@
     },
     {
       "id": "map-background",
-      "description": "Live Google Maps road interface showing Chennai OMR streets and navigation traffic data",
-      "imageUrl": "https://picsum.photos/seed/chennai-omr-google-maps/1200/800",
-      "imageHint": "google maps"
+      "description": "Chalo app style light road map of Chennai OMR with clean transit routes and GPS markers",
+      "imageUrl": "https://picsum.photos/seed/chennai-transit-map/1200/800",
+      "imageHint": "road map"
     }
   ]
 }
