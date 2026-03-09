@@ -48,10 +48,11 @@ export default function LandingPage() {
               </div>
               <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl border bg-muted">
                 <Image
-                  alt="Sathyabama College Bus tracking"
+                  alt="Sathyabama University bus fleet"
                   className="object-cover"
                   fill
-                  src={heroImage?.imageUrl || "https://picsum.photos/seed/sathyabama-bus-1/1200/600"}
+                  priority
+                  src={heroImage?.imageUrl || "https://picsum.photos/seed/sathyabama-fleet-hero/1200/600"}
                   data-ai-hint="Sathyabama bus"
                 />
               </div>
