@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Bus, MapPin, Users, LayoutDashboard, AlertTriangle, TrendingUp, Settings, LogOut } from 'lucide-react';
+import { MapPin, Users, LayoutDashboard, AlertTriangle, TrendingUp, Settings, LogOut } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,8 +9,11 @@ import BusMap from '@/components/bus/BusMap';
 import IncidentCenter from '@/components/bus/IncidentCenter';
 import { Progress } from '@/components/ui/progress';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function AdminDashboard() {
+  const logoImage = PlaceHolderImages.find(img => img.id === 'app-logo');
   const chartData = [
     { name: 'Mon', trips: 45 },
     { name: 'Tue', trips: 52 },
@@ -27,7 +30,16 @@ export default function AdminDashboard() {
       <div className="flex flex-1 overflow-hidden">
         <aside className="w-64 bg-white border-r hidden lg:flex flex-col shrink-0">
           <div className="p-6 border-b flex items-center gap-2">
-            <Bus className="w-6 h-6 text-primary" />
+            {logoImage && (
+              <Image 
+                src={logoImage.imageUrl} 
+                alt="Logo" 
+                width={24} 
+                height={24} 
+                className="rounded-sm"
+                data-ai-hint={logoImage.imageHint}
+              />
+            )}
             <span className="font-headline font-bold text-xl text-primary">UniTrack</span>
           </div>
           <nav className="flex-1 p-4 space-y-2">
@@ -69,7 +81,7 @@ export default function AdminDashboard() {
             <Card className="p-4 shadow-sm border">
               <div className="flex justify-between items-start mb-2">
                 <div className="p-2 bg-primary/10 rounded-lg text-primary">
-                  <Bus className="w-5 h-5" />
+                  <MapPin className="w-5 h-5" />
                 </div>
                 <Badge variant="secondary">+12%</Badge>
               </div>

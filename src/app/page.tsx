@@ -1,19 +1,29 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Bus, ShieldAlert, MapPin, Users, Navigation, School } from 'lucide-react';
+import { ShieldAlert, MapPin, Users, Navigation, School } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bus');
   const campusImage = PlaceHolderImages.find(img => img.id === 'college-campus');
+  const logoImage = PlaceHolderImages.find(img => img.id === 'app-logo');
 
   return (
     <div className="flex flex-col min-h-screen">
       <header className="px-4 lg:px-6 h-16 flex items-center border-b bg-white">
         <Link className="flex items-center justify-center gap-2" href="/">
-          <Bus className="h-6 w-6 text-primary" />
+          {logoImage && (
+            <Image 
+              src={logoImage.imageUrl} 
+              alt="Logo" 
+              width={32} 
+              height={32} 
+              className="rounded-md"
+              data-ai-hint={logoImage.imageHint}
+            />
+          )}
           <span className="text-xl font-bold font-headline text-primary tracking-tight">UniTrack</span>
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6 items-center">

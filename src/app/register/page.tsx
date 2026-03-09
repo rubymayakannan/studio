@@ -9,11 +9,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Bus, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const logoImage = PlaceHolderImages.find(img => img.id === 'app-logo');
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,8 +30,17 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md shadow-xl border-t-4 border-t-primary">
         <CardHeader className="space-y-1 flex flex-col items-center">
-          <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-2">
-            <Bus className="w-6 h-6 text-primary" />
+          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-2 overflow-hidden border p-1">
+            {logoImage && (
+              <Image 
+                src={logoImage.imageUrl} 
+                alt="Logo" 
+                width={64} 
+                height={64} 
+                className="rounded-full"
+                data-ai-hint={logoImage.imageHint}
+              />
+            )}
           </div>
           <CardTitle className="text-2xl font-headline font-bold">Join UniTrack</CardTitle>
           <CardDescription>Create an account to track your college bus</CardDescription>

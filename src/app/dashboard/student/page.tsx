@@ -1,20 +1,32 @@
 
 "use client"
 
-import { Bus, MapPin, Navigation, Clock, ShieldCheck, User } from 'lucide-react';
+import { MapPin, Navigation, Clock, ShieldCheck, User } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import BusMap from '@/components/bus/BusMap';
 import SeatPicker from '@/components/bus/SeatPicker';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function StudentDashboard() {
+  const logoImage = PlaceHolderImages.find(img => img.id === 'app-logo');
+
   return (
     <div className="min-h-screen bg-background pb-12">
       {/* Header */}
       <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
         <div className="flex items-center gap-2">
-          <Bus className="w-6 h-6 text-primary" />
+          {logoImage && (
+            <Image 
+              src={logoImage.imageUrl} 
+              alt="Logo" 
+              width={32} 
+              height={32} 
+              className="rounded-md"
+              data-ai-hint={logoImage.imageHint}
+            />
+          )}
           <h1 className="text-xl font-headline font-bold text-primary">UniTrack</h1>
         </div>
         <div className="flex items-center gap-4">

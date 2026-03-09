@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "app-logo",
+      "description": "UniTrack College Bus Logo",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-logo/200/200",
+      "imageHint": "bus logo"
+    },
+    {
       "id": "hero-bus",
       "description": "A long row of yellow Sathyabama University buses parked on campus",
       "imageUrl": "https://picsum.photos/seed/sathyabama-fleet-hero/1200/600",
