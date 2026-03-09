@@ -1,12 +1,13 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Bus, ShieldAlert, MapPin, Users, Navigation } from 'lucide-react';
+import { Bus, ShieldAlert, MapPin, Users, Navigation, School } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bus');
+  const campusImage = PlaceHolderImages.find(img => img.id === 'college-campus');
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -48,13 +49,44 @@ export default function LandingPage() {
               </div>
               <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl border bg-muted">
                 <Image
-                  alt="Sathyabama University bus fleet"
+                  alt={heroImage?.description || "Sathyabama University bus fleet"}
                   className="object-cover"
                   fill
                   priority
                   src={heroImage?.imageUrl || "https://picsum.photos/seed/sathyabama-fleet-hero/1200/600"}
-                  data-ai-hint="Sathyabama bus"
+                  data-ai-hint={heroImage?.imageHint || "Sathyabama bus"}
                 />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-slate-50 border-y">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-2 items-center">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border">
+                <Image
+                  alt={campusImage?.description || "Sathyabama University Campus"}
+                  className="object-cover"
+                  fill
+                  src={campusImage?.imageUrl || "https://picsum.photos/seed/sathyabama-campus/800/600"}
+                  data-ai-hint={campusImage?.imageHint || "Sathyabama campus"}
+                />
+              </div>
+              <div className="space-y-4">
+                <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-bold">
+                  Institution First
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">
+                  Dedicated to Sathyabama Excellence
+                </h2>
+                <p className="text-muted-foreground md:text-lg">
+                  UniTrack is custom-built to integrate with the unique logistics of the Sathyabama Institute of Science and Technology, ensuring students arrive safely and on time to the iconic main campus.
+                </p>
+                <div className="flex items-center gap-2 text-primary font-semibold">
+                  <School className="w-5 h-5" />
+                  <span>Serving thousands of students daily</span>
+                </div>
               </div>
             </div>
           </div>
