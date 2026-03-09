@@ -36,8 +36,8 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
     const interval = setInterval(() => {
       setBuses(prev => prev.map(bus => ({
         ...bus,
-        lat: Math.max(10, Math.min(90, bus.lat + (Math.random() - 0.5) * 1.2)),
-        lng: Math.max(10, Math.min(90, bus.lng + (Math.random() - 0.5) * 1.2)),
+        lat: Math.max(10, Math.min(90, bus.lat + (Math.random() - 0.5) * 1.5)),
+        lng: Math.max(10, Math.min(90, bus.lng + (Math.random() - 0.5) * 1.5)),
       })));
     }, 3000);
     return () => clearInterval(interval);
@@ -46,18 +46,38 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
   return (
     <div className="relative w-full h-[550px] bg-slate-200 rounded-xl border-2 border-slate-300 overflow-hidden shadow-inner group">
       
-      {/* Chennai OMR Map Background */}
+      {/* Chennai City Map Background */}
       {mapImage && (
-        <div className={`absolute inset-0 transition-all duration-700 ${mapType === 'satellite' ? 'brightness-75' : 'grayscale-[20%] opacity-40'}`}>
+        <div className={`absolute inset-0 transition-all duration-700 ${mapType === 'satellite' ? 'brightness-75' : 'grayscale-[10%] opacity-60'}`}>
           <Image 
             src={mapImage.imageUrl}
-            alt="Chennai OMR Map"
+            alt="Chennai City Map"
             fill
             className="object-cover"
             data-ai-hint={mapImage.imageHint}
           />
         </div>
       )}
+
+      {/* SVG Route Line (Simulating OMR Road Route) */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-40" xmlns="http://www.w3.org/2000/svg">
+        <path 
+          d="M 150 100 Q 300 250 450 400 T 750 600" 
+          fill="transparent" 
+          stroke="hsl(var(--primary))" 
+          strokeWidth="6" 
+          strokeLinecap="round" 
+          strokeDasharray="12 8"
+          className="animate-pulse"
+        />
+        <path 
+          d="M 150 100 Q 300 250 450 400 T 750 600" 
+          fill="transparent" 
+          stroke="white" 
+          strokeWidth="2" 
+          strokeLinecap="round"
+        />
+      </svg>
 
       {/* Grid Overlay */}
       <div className="absolute inset-0 grid grid-cols-12 grid-rows-12 opacity-[0.05] pointer-events-none">
@@ -73,7 +93,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
             <Layers className="h-4 w-4 text-muted-foreground" />
           </Button>
           <Input 
-            placeholder="Search Chennai stops..." 
+            placeholder="Search Chennai stops (OMR, Adyar...)" 
             className="border-0 focus-visible:ring-0 h-9 bg-transparent"
           />
           <div className="w-px h-6 bg-slate-200 mx-1" />
@@ -108,7 +128,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
           className="w-16 h-16 rounded-lg border-2 border-white shadow-xl overflow-hidden relative group transition-transform hover:scale-105 active:scale-95"
         >
           <Image 
-            src={mapType === 'default' ? "https://picsum.photos/seed/chennai-sat/100/100" : "https://picsum.photos/seed/chennai-map/100/100"}
+            src={mapType === 'default' ? "https://picsum.photos/seed/chennai-sat-thumb/100/100" : "https://picsum.photos/seed/chennai-road-thumb/100/100"}
             alt="Toggle map type"
             fill
             className="object-cover"
@@ -123,12 +143,12 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Chennai Landmarks */}
       <div className="absolute top-[20%] left-[45%] flex flex-col items-center group/stop cursor-pointer z-10">
         <div className="w-4 h-4 rounded-full bg-white border-4 border-blue-500 shadow-md group-hover/stop:scale-125 transition-transform" />
-        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Sholinganallur Junc.</Badge>
+        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Sholinganallur</Badge>
       </div>
 
       <div className="absolute bottom-[15%] right-[25%] flex flex-col items-center group/stop cursor-pointer z-10">
-        <div className="w-4 h-4 rounded-full bg-white border-4 border-primary shadow-md group-hover/stop:scale-125 transition-transform" />
-        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Sathyabama University</Badge>
+        <div className="w-5 h-5 rounded-full bg-white border-4 border-primary shadow-lg group-hover/stop:scale-125 transition-transform" />
+        <Badge variant="secondary" className="mt-1 text-[10px] bg-primary text-white backdrop-blur-sm border-0 shadow-md font-bold">Sathyabama University</Badge>
       </div>
 
       <div className="absolute top-[60%] left-[15%] flex flex-col items-center group/stop cursor-pointer z-10">
@@ -189,7 +209,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-20 w-auto">
           <Card className="px-4 py-2 bg-primary/95 text-white shadow-2xl border-0 flex items-center gap-3 animate-bounce-subtle">
             <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span className="text-xs font-bold tracking-tight">Bus 102 is currently near Sholinganallur</span>
+            <span className="text-xs font-bold tracking-tight">Bus 102 is currently on OMR Road route</span>
           </Card>
         </div>
       )}
@@ -207,7 +227,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
           </div>
         </Card>
         <div className="text-[8px] font-bold text-white/80 uppercase tracking-widest drop-shadow-md bg-black/20 px-2 py-0.5 rounded">
-          Chennai, TN | Map Data ©2024 UniTrack
+          Chennai City Route | Map Data ©2024 UniTrack
         </div>
       </div>
     </div>
