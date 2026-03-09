@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bus",
+      "description": "Modern college bus traveling on a campus road at sunset",
+      "imageUrl": "https://picsum.photos/seed/college-bus-travel/1200/600",
+      "imageHint": "college bus"
+    },
+    {
+      "id": "admin-stats",
+      "description": "Bus fleet management dashboard concept",
+      "imageUrl": "https://picsum.photos/seed/fleet-mgmt/800/400",
+      "imageHint": "fleet tracking"
+    },
+    {
+      "id": "college-campus",
+      "description": "Aerial view of a university campus with transport routes",
+      "imageUrl": "https://picsum.photos/seed/university-campus/800/400",
+      "imageHint": "university campus"
+    },
+    {
+      "id": "bus-interior",
+      "description": "Inside view of a modern traveling bus",
+      "imageUrl": "https://picsum.photos/seed/bus-interior/800/400",
+      "imageHint": "bus interior"
+    }
+  ]
 }
