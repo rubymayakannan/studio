@@ -3,21 +3,21 @@
   "placeholderImages": [
     {
       "id": "hero-bus",
-      "description": "Modern college bus on a campus road",
-      "imageUrl": "https://picsum.photos/seed/bus1/1200/600",
-      "imageHint": "college bus"
+      "description": "Sathyabama University college bus traveling on a campus road",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-bus-1/1200/600",
+      "imageHint": "Sathyabama bus"
     },
     {
       "id": "admin-stats",
-      "description": "Abstract blue data visualization",
-      "imageUrl": "https://picsum.photos/seed/data/800/400",
-      "imageHint": "data analytics"
+      "description": "Sathyabama bus fleet management dashboard",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-fleet/800/400",
+      "imageHint": "fleet tracking"
     },
     {
       "id": "college-campus",
-      "description": "Aerial view of a modern college campus",
-      "imageUrl": "https://picsum.photos/seed/campus/800/400",
-      "imageHint": "college campus"
+      "description": "Aerial view of Sathyabama University campus",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-campus/800/400",
+      "imageHint": "university campus"
     }
   ]
 }

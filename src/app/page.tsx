@@ -34,7 +34,7 @@ export default function LandingPage() {
                     Next-Gen College Bus Tracking System
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Real-time GPS tracking, smart seat allotment, and automated incident alerts for students and administrators.
+                    Real-time GPS tracking, smart seat allotment, and automated incident alerts for students and administrators at Sathyabama University.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -48,11 +48,11 @@ export default function LandingPage() {
               </div>
               <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl border bg-muted">
                 <Image
-                  alt="College Bus tracking"
+                  alt="Sathyabama College Bus tracking"
                   className="object-cover"
                   fill
-                  src={heroImage?.imageUrl || "https://picsum.photos/seed/bus1/1200/600"}
-                  data-ai-hint="college bus"
+                  src={heroImage?.imageUrl || "https://picsum.photos/seed/sathyabama-bus-1/1200/600"}
+                  data-ai-hint="Sathyabama bus"
                 />
               </div>
             </div>
@@ -81,7 +81,7 @@ export default function LandingPage() {
                 </div>
                 <h3 className="text-xl font-bold">Real-Time Tracking</h3>
                 <p className="text-sm text-muted-foreground">
-                  View live locations of all college buses with estimated arrival times and delay notifications.
+                  View live locations of all Sathyabama buses with estimated arrival times and delay notifications.
                 </p>
               </div>
               <div className="flex flex-col items-center space-y-4 text-center p-6 bg-white rounded-xl shadow-sm border">
@@ -107,7 +107,7 @@ export default function LandingPage() {
         </section>
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t bg-white">
-        <p className="text-xs text-muted-foreground">© 2024 UniTrack. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">© 2024 UniTrack Sathyabama. All rights reserved.</p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
           <Link className="text-xs hover:underline underline-offset-4" href="#">
             Terms of Service
