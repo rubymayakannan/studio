@@ -14,15 +14,21 @@
     },
     {
       "id": "college-campus",
-      "description": "Aerial view of Sathyabama University campus",
-      "imageUrl": "https://picsum.photos/seed/sathyabama-campus/800/400",
-      "imageHint": "university campus"
+      "description": "The iconic grand white main building of Sathyabama Institute of Science and Technology",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-campus-main/1200/800",
+      "imageHint": "Sathyabama campus"
     },
     {
       "id": "bus-interior",
       "description": "Interior of a Sathyabama University bus",
       "imageUrl": "https://picsum.photos/seed/sathyabama-interior/800/400",
       "imageHint": "bus interior"
+    },
+    {
+      "id": "campus-life",
+      "description": "Students at Sathyabama Institute of Science and Technology campus",
+      "imageUrl": "https://picsum.photos/seed/sathyabama-students/800/600",
+      "imageHint": "college life"
     }
   ]
 }
