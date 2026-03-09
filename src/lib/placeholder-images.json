@@ -38,9 +38,9 @@
     },
     {
       "id": "map-background",
-      "description": "Detailed Google Maps road view of Chennai OMR area showing streets and navigation routes",
-      "imageUrl": "https://picsum.photos/seed/chennai-roads-navigation/1200/800",
-      "imageHint": "Chennai roads"
+      "description": "Live Google Maps road interface showing Chennai OMR streets and navigation traffic data",
+      "imageUrl": "https://picsum.photos/seed/chennai-omr-google-maps/1200/800",
+      "imageHint": "google maps"
     }
   ]
 }
