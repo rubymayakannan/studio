@@ -36,6 +36,12 @@
       "description": "Students at Sathyabama Institute of Science and Technology campus",
       "imageUrl": "https://picsum.photos/seed/sathyabama-students/800/600",
       "imageHint": "college students"
+    },
+    {
+      "id": "map-background",
+      "description": "Aerial satellite view of a city campus layout for map background",
+      "imageUrl": "https://picsum.photos/seed/campus-map-view/1200/800",
+      "imageHint": "satellite map"
     }
   ]
 }
