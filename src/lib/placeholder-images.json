@@ -38,9 +38,9 @@
     },
     {
       "id": "map-background",
-      "description": "Aerial satellite view of a city campus layout for map background",
-      "imageUrl": "https://picsum.photos/seed/campus-map-view/1200/800",
-      "imageHint": "satellite map"
+      "description": "Satellite view of OMR road and Sathyabama University campus in Chennai, Tamil Nadu",
+      "imageUrl": "https://picsum.photos/seed/chennai-omr-map/1200/800",
+      "imageHint": "Chennai map"
     }
   ]
 }

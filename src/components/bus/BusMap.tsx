@@ -24,20 +24,20 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
   const mapImage = PlaceHolderImages.find(img => img.id === 'map-background');
   
   const [buses, setBuses] = useState<BusLocation[]>([
-    { id: '1', name: 'Bus 102 - Route A', lat: 35, lng: 42, status: 'running', eta: '5 mins', speed: '45 km/h' },
-    { id: '2', name: 'Bus 205 - Route B', lat: 58, lng: 25, status: 'delayed', eta: '15 mins', speed: '12 km/h' },
-    { id: '3', name: 'Bus 110 - Route C', lat: 42, lng: 68, status: 'running', eta: '8 mins', speed: '38 km/h' },
+    { id: '102', name: 'Route A - Adyar', lat: 35, lng: 42, status: 'running', eta: '5 mins', speed: '45 km/h' },
+    { id: '205', name: 'Route B - T. Nagar', lat: 58, lng: 25, status: 'delayed', eta: '15 mins', speed: '12 km/h' },
+    { id: '110', name: 'Route C - Tambaram', lat: 42, lng: 68, status: 'running', eta: '8 mins', speed: '38 km/h' },
   ]);
 
   const [mapType, setMapType] = useState<'default' | 'satellite'>('default');
 
-  // Simulate movement
+  // Simulate movement along OMR corridor
   useEffect(() => {
     const interval = setInterval(() => {
       setBuses(prev => prev.map(bus => ({
         ...bus,
-        lat: Math.max(10, Math.min(90, bus.lat + (Math.random() - 0.5) * 1.5)),
-        lng: Math.max(10, Math.min(90, bus.lng + (Math.random() - 0.5) * 1.5)),
+        lat: Math.max(10, Math.min(90, bus.lat + (Math.random() - 0.5) * 1.2)),
+        lng: Math.max(10, Math.min(90, bus.lng + (Math.random() - 0.5) * 1.2)),
       })));
     }, 3000);
     return () => clearInterval(interval);
@@ -46,12 +46,12 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
   return (
     <div className="relative w-full h-[550px] bg-slate-200 rounded-xl border-2 border-slate-300 overflow-hidden shadow-inner group">
       
-      {/* Real Map Background */}
+      {/* Chennai OMR Map Background */}
       {mapImage && (
         <div className={`absolute inset-0 transition-all duration-700 ${mapType === 'satellite' ? 'brightness-75' : 'grayscale-[20%] opacity-40'}`}>
           <Image 
             src={mapImage.imageUrl}
-            alt="Map background"
+            alt="Chennai OMR Map"
             fill
             className="object-cover"
             data-ai-hint={mapImage.imageHint}
@@ -59,15 +59,13 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
         </div>
       )}
 
-      {/* Grid Overlay for technical feel */}
+      {/* Grid Overlay */}
       <div className="absolute inset-0 grid grid-cols-12 grid-rows-12 opacity-[0.05] pointer-events-none">
         {Array.from({ length: 144 }).map((_, i) => (
           <div key={i} className="border border-slate-900" />
         ))}
       </div>
 
-      {/* Google Maps Style UI Overlays */}
-      
       {/* Search Bar */}
       <div className="absolute top-4 left-4 right-4 md:right-auto md:w-80 z-20">
         <Card className="flex items-center p-1 shadow-lg border-0 bg-white/95 backdrop-blur">
@@ -75,7 +73,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
             <Layers className="h-4 w-4 text-muted-foreground" />
           </Button>
           <Input 
-            placeholder="Search stops or bus routes..." 
+            placeholder="Search Chennai stops..." 
             className="border-0 focus-visible:ring-0 h-9 bg-transparent"
           />
           <div className="w-px h-6 bg-slate-200 mx-1" />
@@ -85,13 +83,13 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
         </Card>
       </div>
 
-      {/* Map Controls (Right Side) */}
+      {/* Map Controls */}
       <div className="absolute top-4 right-4 flex flex-col gap-2 z-20">
         <Card className="flex flex-col shadow-lg border-0 bg-white/95 backdrop-blur overflow-hidden">
-          <Button variant="ghost" size="icon" className="h-10 w-10 border-b rounded-none" onClick={() => {}}>
+          <Button variant="ghost" size="icon" className="h-10 w-10 border-b rounded-none">
             <Plus className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-10 w-10 rounded-none" onClick={() => {}}>
+          <Button variant="ghost" size="icon" className="h-10 w-10 rounded-none">
             <Minus className="h-4 w-4" />
           </Button>
         </Card>
@@ -103,14 +101,14 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
         </Card>
       </div>
 
-      {/* Map Type Toggle (Bottom Left) */}
+      {/* Map Type Toggle */}
       <div className="absolute bottom-4 left-4 z-20">
         <button 
           onClick={() => setMapType(mapType === 'default' ? 'satellite' : 'default')}
           className="w-16 h-16 rounded-lg border-2 border-white shadow-xl overflow-hidden relative group transition-transform hover:scale-105 active:scale-95"
         >
           <Image 
-            src={mapType === 'default' ? "https://picsum.photos/seed/map-sat/100/100" : "https://picsum.photos/seed/map-def/100/100"}
+            src={mapType === 'default' ? "https://picsum.photos/seed/chennai-sat/100/100" : "https://picsum.photos/seed/chennai-map/100/100"}
             alt="Toggle map type"
             fill
             className="object-cover"
@@ -122,15 +120,20 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
         </button>
       </div>
       
-      {/* City Landmarks / Stops */}
-      <div className="absolute top-[25%] left-[35%] flex flex-col items-center group/stop cursor-pointer z-10">
+      {/* Chennai Landmarks */}
+      <div className="absolute top-[20%] left-[45%] flex flex-col items-center group/stop cursor-pointer z-10">
         <div className="w-4 h-4 rounded-full bg-white border-4 border-blue-500 shadow-md group-hover/stop:scale-125 transition-transform" />
-        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Central Mall</Badge>
+        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Sholinganallur Junc.</Badge>
       </div>
 
-      <div className="absolute bottom-[20%] right-[30%] flex flex-col items-center group/stop cursor-pointer z-10">
+      <div className="absolute bottom-[15%] right-[25%] flex flex-col items-center group/stop cursor-pointer z-10">
         <div className="w-4 h-4 rounded-full bg-white border-4 border-primary shadow-md group-hover/stop:scale-125 transition-transform" />
-        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">University Main Gate</Badge>
+        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Sathyabama University</Badge>
+      </div>
+
+      <div className="absolute top-[60%] left-[15%] flex flex-col items-center group/stop cursor-pointer z-10">
+        <div className="w-4 h-4 rounded-full bg-white border-4 border-blue-500 shadow-md group-hover/stop:scale-125 transition-transform" />
+        <Badge variant="secondary" className="mt-1 text-[9px] bg-white/90 backdrop-blur-sm border shadow-sm">Siruseri IT Park</Badge>
       </div>
 
       {/* Dynamic Bus Markers */}
@@ -140,7 +143,6 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
           className="absolute transition-all duration-1000 ease-in-out cursor-pointer group z-20"
           style={{ top: `${bus.lat}%`, left: `${bus.lng}%` }}
         >
-          {/* Marker Tail / Pin */}
           <div className="absolute top-full left-1/2 -translate-x-1/2 w-0.5 h-2 bg-slate-800/20" />
           
           <div className={`
@@ -149,7 +151,6 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
             text-white hover:scale-110 hover:z-30 group-hover:ring-4 group-hover:ring-white/50
           `}>
             <Bus className="w-4 h-4" />
-            {/* Pulsing Aura for active buses */}
             {bus.status === 'running' && (
               <span className="absolute inset-0 rounded-xl bg-primary animate-ping opacity-25" />
             )}
@@ -178,26 +179,22 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
                 <span className="text-[10px] font-bold text-primary">ETA: {bus.eta}</span>
               </div>
             </div>
-            {/* Tooltip arrow */}
             <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-white" />
           </Card>
         </div>
       ))}
 
-      {/* Floating Status Bar (Top Center) */}
+      {/* Floating Status Bar */}
       {!isAdmin && (
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-20 w-auto">
           <Card className="px-4 py-2 bg-primary/95 text-white shadow-2xl border-0 flex items-center gap-3 animate-bounce-subtle">
             <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span className="text-xs font-bold tracking-tight">Your Bus 102 is 5 minutes away</span>
-            <Button variant="ghost" size="sm" className="h-6 text-[10px] hover:bg-white/20 text-white border-white/30 border">
-              Details
-            </Button>
+            <span className="text-xs font-bold tracking-tight">Bus 102 is currently near Sholinganallur</span>
           </Card>
         </div>
       )}
 
-      {/* Scale & Legend Overlay (Bottom Right) */}
+      {/* Legend Overlay */}
       <div className="absolute bottom-4 right-4 flex flex-col items-end gap-2 z-10">
         <Card className="p-2 bg-white/90 backdrop-blur shadow-lg border-0 flex items-center gap-3">
           <div className="flex items-center gap-1.5 border-r pr-3">
@@ -210,7 +207,7 @@ export default function BusMap({ isAdmin = false }: { isAdmin?: boolean }) {
           </div>
         </Card>
         <div className="text-[8px] font-bold text-white/80 uppercase tracking-widest drop-shadow-md bg-black/20 px-2 py-0.5 rounded">
-          1km | Map Data ©2024 UniTrack
+          Chennai, TN | Map Data ©2024 UniTrack
         </div>
       </div>
     </div>
